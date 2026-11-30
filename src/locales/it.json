@@ -63,7 +63,9 @@
     "editable": "Personalizzabile",
     "customUrlPlaceholder": "/my-app",
     "fallbackPlaceholder": "https://iltuosito.it/app",
-    "urlRequiredError": "Completa gli indirizzi di App Store, Google Play e del sito web alternativo.",
+    "urlRequiredError": "Aggiungi almeno un link all’App Store o a Google Play.",
+    "destinationHelp": "Aggiungi un link all’App Store, a Google Play o a entrambi. I dispositivi senza uno store configurato aprono il sito alternativo, se presente, altrimenti l’App Store se disponibile o Google Play.",
+    "optionalFallbackUrlLabel": "Sito web alternativo (facoltativo)",
     "urlInvalidError": "Inserisci un indirizzo web valido. Puoi scriverlo senza https://.",
     "previewUrl": "link-my.app/my-app",
     "defaultSlug": "my-app",
@@ -345,11 +347,7 @@
     "createHelpIntro": "Uno smart link è un unico URL che decide automaticamente dove inviare ogni persona in base al dispositivo usato.",
     "createHelpSteps": [
       "Inserisci il nome della tua app per riconoscerla nella dashboard.",
-      "Incolla il link dell’App Store: verrà usato quando qualcuno apre il link da iPhone o iPad.",
-      "Incolla il link di Google Play: verrà usato quando qualcuno apre il link da Android.",
-      "Aggiungi un link alternativo per computer, tablet non rilevati o altri dispositivi.",
-      "Scegli il nome breve del link e condividilo; il QR verrà generato automaticamente.",
-      "Quando condividi il link o il QR, Android apre Google Play, iPhone apre l’App Store e qualsiasi altro dispositivo apre il link alternativo."
+      "Scegli il nome breve del link e condividilo; il QR verrà generato automaticamente."
     ],
     "createHelpOutro": "Da questa schermata puoi anche copiare l’URL, scaricare il QR, mettere in pausa il link e controllare le statistiche.",
     "downloadQR": "Scarica QR",

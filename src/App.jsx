@@ -116,6 +116,7 @@ import {
   buildWebsiteLinkHtml,
   detectDestination,
   normalizeUrl,
+  parseLinkDestinations,
   publicLinkForSlug,
   slugFromInput,
 } from "./lib/links.js";
@@ -169,18 +170,6 @@ const emptyLinkForm = {
   fallbackUrl: "",
   customUrl: "",
 };
-
-const destinationUrlFields = ["iosUrl", "androidUrl", "fallbackUrl"];
-
-function normalizeLinkDestinationUrls(form) {
-  return destinationUrlFields.reduce(
-    (normalizedForm, field) => ({
-      ...normalizedForm,
-      [field]: normalizeUrl(form[field] || ""),
-    }),
-    { ...form }
-  );
-}
 
 const linkDraftStorageKey = "link-my-app.pendingLinkDraft";
 const landingAttributionWindowMs = 30 * 60 * 1000;
@@ -339,6 +328,9 @@ function formatLinkError(error, t) {
   }
   if (error?.code === "link/slug-invalid") {
     return t("messages.slugInvalid");
+  }
+  if (error?.code === "link/store-required") {
+    return t("landing.urlRequiredError");
   }
   if (error?.code === "link/destinations-invalid") {
     return t("landing.urlInvalidError");
@@ -1116,16 +1108,14 @@ async function createSmartLink(form, user, options = {}) {
 
   const title = form.title.trim();
   const requestedSlug = slugFromInput(form.customUrl || title);
-  const iosUrl = normalizeUrl(form.iosUrl);
-  const androidUrl = normalizeUrl(form.androidUrl);
-  const fallbackUrl = normalizeUrl(form.fallbackUrl);
 
   if (!title) throw createLinkError("link/title-required");
   if (!requestedSlug || requestedSlug.length < 2) {
     throw createLinkError("link/slug-invalid");
   }
-  if (!iosUrl || !androidUrl || !fallbackUrl) {
-    throw createLinkError("link/destinations-invalid");
+  const { destinations, error } = parseLinkDestinations(form);
+  if (error) {
+    throw createLinkError(error);
   }
 
   const { analyticsPage } = options;
@@ -1144,9 +1134,7 @@ async function createSmartLink(form, user, options = {}) {
     title,
     slug,
     customUrl: form.customUrl || "",
-    iosUrl,
-    androidUrl,
-    fallbackUrl,
+    ...destinations,
     active: true,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
@@ -1562,33 +1550,13 @@ function LinkCreateForm({
       return;
     }
 
-    const missingDestination = destinationUrlFields.some(
-      (field) => !String(form[field] || "").trim()
-    );
-    if (missingDestination) {
-      setError(
-        t(
-          "landing.urlRequiredError",
-          "Completa las direcciones de App Store, Google Play y web alternativa."
-        )
-      );
+    const { inputs, error: destinationError } = parseLinkDestinations(form);
+    if (destinationError) {
+      setError(formatLinkError({ code: destinationError }, t));
       return;
     }
 
-    const normalizedForm = normalizeLinkDestinationUrls(form);
-    const invalidDestination = destinationUrlFields.some(
-      (field) => !normalizedForm[field]
-    );
-    if (invalidDestination) {
-      setError(
-        t(
-          "landing.urlInvalidError",
-          "Introduce una dirección web válida. Puedes escribirla sin https://."
-        )
-      );
-      return;
-    }
-
+    const normalizedForm = { ...form, ...inputs };
     setForm(normalizedForm);
     trackFormStart();
 
@@ -1635,7 +1603,7 @@ function LinkCreateForm({
       className="space-y-4"
       onSubmit={handleSubmit}
       toolname="create_smart_link"
-      tooldescription="Creates a Link My App smart link that routes iPhone users to App Store, Android users to Google Play, and desktop users to a fallback URL."
+      tooldescription="Creates a Link My App smart link with one or both store URLs and an optional fallback website."
     >
       <FirebaseSetupNotice compact />
 
@@ -1654,6 +1622,10 @@ function LinkCreateForm({
         toolParamDescription="Public name of the app or campaign for this smart link."
       />
 
+      <p className="text-sm leading-5 text-black/65">
+        {t("landing.destinationHelp")}
+      </p>
+
       <InputField
         label={t("landing.iosUrlLabel")}
         name="ios_url"
@@ -1662,7 +1634,7 @@ function LinkCreateForm({
         placeholder={t("landing.iosUrlPlaceholder", "https://apps.apple.com/...")}
         urlField
         autoComplete="url"
-        toolParamDescription="Full App Store URL for iPhone and iPad visitors."
+        toolParamDescription="Full App Store URL for iPhone and iPad visitors, required if there is no Google Play URL."
       />
 
       <InputField
@@ -1676,18 +1648,18 @@ function LinkCreateForm({
         )}
         urlField
         autoComplete="url"
-        toolParamDescription="Full Google Play URL for Android visitors."
+        toolParamDescription="Full Google Play URL for Android visitors, required if there is no App Store URL."
       />
 
       <InputField
-        label={t("landing.fallbackUrlLabel")}
+        label={t("landing.optionalFallbackUrlLabel")}
         name="fallback_url"
         value={form.fallbackUrl}
         onChange={(value) => updateField("fallbackUrl", value)}
         placeholder={t("landing.fallbackPlaceholder", "https://tuweb.com/descargar-app")}
         urlField
         autoComplete="url"
-        toolParamDescription="Fallback web URL for desktop, unknown devices, or unavailable stores."
+        toolParamDescription="Optional website for desktop and devices without a store URL. Defaults to the App Store URL when present, otherwise Google Play."
       />
 
       <label className="block">
@@ -1768,14 +1740,11 @@ function DashboardCreateHelp() {
   const { t } = useTranslation();
   const fallbackSteps = [
     "Pon el nombre de tu app para reconocerla dentro del panel.",
-    "Pega el enlace de App Store: se usará cuando alguien abra el link desde iPhone o iPad.",
-    "Pega el enlace de Google Play: se usará cuando alguien abra el link desde Android.",
-    "Añade un enlace alternativo para ordenador, tablets no detectadas u otros dispositivos.",
     "Elige el nombre corto del enlace y compártelo; el QR se generará automáticamente.",
-    "Cuando compartas el enlace o el QR, Android abrirá Google Play, iPhone abrirá App Store y cualquier otro dispositivo abrirá el enlace alternativo.",
   ];
   const translatedSteps = t("dashboard.createHelpSteps", { returnObjects: true });
-  const steps = Array.isArray(translatedSteps) ? translatedSteps : fallbackSteps;
+  const [nameStep, shareStep] = Array.isArray(translatedSteps) ? translatedSteps : fallbackSteps;
+  const steps = [nameStep, t("landing.destinationHelp"), shareStep];
 
   return (
     <details className="group mb-5 rounded-[24px] border border-black/8 bg-[#fafaf8] p-4">

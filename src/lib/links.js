@@ -31,7 +31,10 @@ export function normalizeUrl(value) {
   const trimmed = value.trim();
   if (!trimmed || /\s/.test(trimmed)) return "";
 
-  const valueWithProtocol = /^https?:\/\//i.test(trimmed)
+  const hasWebProtocol = /^https?:\/\//i.test(trimmed);
+  if (!hasWebProtocol && /^(?:https?:|[a-z][a-z\d+.-]*:\/\/)/i.test(trimmed)) return "";
+
+  const valueWithProtocol = hasWebProtocol
     ? trimmed
     : `https://${trimmed}`;
 
@@ -44,6 +47,31 @@ export function normalizeUrl(value) {
   } catch {
     return "";
   }
+}
+
+export function parseLinkDestinations(form) {
+  const iosInput = form.iosUrl.trim();
+  const androidInput = form.androidUrl.trim();
+  const websiteInput = form.fallbackUrl.trim();
+
+  if (!iosInput && !androidInput) return { error: "link/store-required" };
+
+  const iosUrl = normalizeUrl(iosInput);
+  const androidUrl = normalizeUrl(androidInput);
+  const websiteUrl = normalizeUrl(websiteInput);
+  if ((iosInput && !iosUrl) || (androidInput && !androidUrl) || (websiteInput && !websiteUrl)) {
+    return { error: "link/destinations-invalid" };
+  }
+
+  const fallbackUrl = websiteUrl || iosUrl || androidUrl;
+  return {
+    inputs: { iosUrl, androidUrl, fallbackUrl: websiteUrl },
+    destinations: {
+      iosUrl: iosUrl || fallbackUrl,
+      androidUrl: androidUrl || fallbackUrl,
+      fallbackUrl,
+    },
+  };
 }
 
 export function publicLinkForSlug(baseUrl, slug) {

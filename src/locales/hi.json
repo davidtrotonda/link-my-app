@@ -63,7 +63,9 @@
     "editable": "कस्टमाइजेबल",
     "customUrlPlaceholder": "/your-app-name",
     "fallbackPlaceholder": "https://yourwebsite.com/download-app",
-    "urlRequiredError": "App Store, Google Play और वैकल्पिक वेबसाइट के पते पूरे करें।",
+    "urlRequiredError": "App Store या Google Play का कम से कम एक लिंक जोड़ें।",
+    "destinationHelp": "App Store या Google Play का लिंक जोड़ें, या दोनों जोड़ें। जिस डिवाइस के लिए स्टोर लिंक नहीं दिया गया है, उस पर वैकल्पिक वेबसाइट खुलेगी। वेबसाइट न देने पर App Store का लिंक, या उसके बिना Google Play का लिंक खुलेगा।",
+    "optionalFallbackUrlLabel": "वैकल्पिक वेबसाइट (ज़रूरी नहीं)",
     "urlInvalidError": "एक मान्य वेब पता दर्ज करें। आप इसे https:// के बिना लिख सकते हैं।",
     "previewUrl": "link-my.app/download-app",
     "defaultSlug": "my-app",
@@ -362,11 +364,7 @@
     "createHelpIntro": "Smartlink एक ही URL है जो user के device के हिसाब से अपने-आप सही जगह भेजता है.",
     "createHelpSteps": [
       "Dashboard में पहचानने के लिए अपनी app का नाम लिखें.",
-      "App Store link paste करें: iPhone या iPad से link खोलने वालों के लिए यह इस्तेमाल होगा.",
-      "Google Play link paste करें: Android से link खोलने वालों के लिए यह इस्तेमाल होगा.",
-      "Computer, detect न हुए tablets या दूसरे devices के लिए fallback link जोड़ें.",
-      "Short link name चुनें और share करें; QR code अपने-आप बन जाएगा.",
-      "जब आप link या QR share करेंगे, Android पर Google Play खुलेगा, iPhone पर App Store खुलेगा, और बाकी devices पर fallback link खुलेगा."
+      "Short link name चुनें और share करें; QR code अपने-आप बन जाएगा."
     ],
     "createHelpOutro": "इसी screen से आप URL copy कर सकते हैं, QR download कर सकते हैं, link pause कर सकते हैं और stats देख सकते हैं.",
     "downloadQR": "QR डाउनलोड करें",

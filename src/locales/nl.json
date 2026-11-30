@@ -63,7 +63,9 @@
     "editable": "Aanpasbaar",
     "customUrlPlaceholder": "/my-app",
     "fallbackPlaceholder": "https://jouwwebsite.nl/app",
-    "urlRequiredError": "Vul de adressen van de App Store, Google Play en de alternatieve website in.",
+    "urlRequiredError": "Voeg minstens één link naar de App Store of Google Play toe.",
+    "destinationHelp": "Voeg een link naar de App Store, Google Play of beide toe. Apparaten zonder passende storelink openen de alternatieve website als je die opgeeft, anders de App Store als die is toegevoegd, of Google Play.",
+    "optionalFallbackUrlLabel": "Alternatieve website (optioneel)",
     "urlInvalidError": "Voer een geldig webadres in. Je mag het zonder https:// schrijven.",
     "previewUrl": "link-my.app/my-app",
     "defaultSlug": "my-app",
@@ -345,11 +347,7 @@
     "createHelpIntro": "Een smartlink is één URL die automatisch bepaalt waar elke bezoeker naartoe gaat op basis van het gebruikte apparaat.",
     "createHelpSteps": [
       "Vul de naam van je app in zodat je die in het dashboard herkent.",
-      "Plak de App Store-link: die wordt gebruikt wanneer iemand de link opent met iPhone of iPad.",
-      "Plak de Google Play-link: die wordt gebruikt wanneer iemand de link opent met Android.",
-      "Voeg een alternatieve link toe voor desktop, niet-herkende tablets of andere apparaten.",
-      "Kies de korte linknaam en deel hem; de QR-code wordt automatisch gegenereerd.",
-      "Wanneer je de link of QR deelt, opent Android Google Play, iPhone opent de App Store en elk ander apparaat opent de alternatieve link."
+      "Kies de korte linknaam en deel hem; de QR-code wordt automatisch gegenereerd."
     ],
     "createHelpOutro": "Vanaf dit scherm kun je ook de URL kopiëren, de QR downloaden, de link pauzeren en de statistieken bekijken.",
     "downloadQR": "QR downloaden",

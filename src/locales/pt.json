@@ -63,7 +63,9 @@
     "editable": "Personalizável",
     "customUrlPlaceholder": "/my-app",
     "fallbackPlaceholder": "https://oteusite.pt/app",
-    "urlRequiredError": "Preenche os endereços da App Store, Google Play e do site alternativo.",
+    "urlRequiredError": "Adiciona pelo menos um link da App Store ou do Google Play.",
+    "destinationHelp": "Adiciona um link da App Store, do Google Play ou de ambas as lojas. Os dispositivos sem uma loja configurada abrem o site alternativo, se indicado, ou a App Store, se disponível, ou o Google Play.",
+    "optionalFallbackUrlLabel": "Site alternativo (opcional)",
     "urlInvalidError": "Introduz um endereço web válido. Podes escrevê-lo sem https://.",
     "previewUrl": "link-my.app/my-app",
     "defaultSlug": "my-app",
@@ -345,11 +347,7 @@
     "createHelpIntro": "Um smart link é uma única URL que decide automaticamente para onde enviar cada pessoa conforme o dispositivo usado.",
     "createHelpSteps": [
       "Escreve o nome da tua app para a reconheceres no dashboard.",
-      "Cola o link da App Store: será usado quando alguém abrir o link num iPhone ou iPad.",
-      "Cola o link do Google Play: será usado quando alguém abrir o link num Android.",
-      "Adiciona um link alternativo para computador, tablets não detetados ou outros dispositivos.",
-      "Escolhe o nome curto do link e partilha-o; o QR será gerado automaticamente.",
-      "Quando partilhares o link ou o QR, Android abre o Google Play, iPhone abre a App Store e qualquer outro dispositivo abre o link alternativo."
+      "Escolhe o nome curto do link e partilha-o; o QR será gerado automaticamente."
     ],
     "createHelpOutro": "Nesta mesma página também podes copiar o URL, descarregar o QR, pausar o link e consultar as estatísticas.",
     "downloadQR": "Descarregar QR",
