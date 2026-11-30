@@ -65,7 +65,9 @@
     "editable": "Customizable",
     "customUrlPlaceholder": "/your-app-name",
     "fallbackPlaceholder": "https://yourwebsite.com/download-app",
-    "urlRequiredError": "Complete the App Store, Google Play, and fallback website addresses.",
+    "urlRequiredError": "Add at least one App Store or Google Play link.",
+    "destinationHelp": "Add an App Store link, a Google Play link, or both. Devices without a matching store link open the website if you add one, otherwise the App Store if provided, then Google Play.",
+    "optionalFallbackUrlLabel": "Fallback website (optional)",
     "urlInvalidError": "Enter a valid web address. You can write it without https://.",
     "previewUrl": "link-my.app/download-app",
     "defaultSlug": "my-app",
@@ -436,11 +438,7 @@
     "createHelpIntro": "A smartlink is one URL that automatically decides where to send each person based on the device they use.",
     "createHelpSteps": [
       "Enter your app name so you can recognize it in the dashboard.",
-      "Paste the App Store link: it will be used when someone opens the link from iPhone or iPad.",
-      "Paste the Google Play link: it will be used when someone opens the link from Android.",
-      "Add a fallback link for desktop, undetected tablets, or other devices.",
-      "Choose the short link name and share it; the QR code will be generated automatically.",
-      "When you share the link or QR, Android opens Google Play, iPhone opens the App Store, and any other device opens the fallback link."
+      "Choose the short link name and share it; the QR code will be generated automatically."
     ],
     "createHelpOutro": "From this screen you can also copy the URL, download the QR, pause the link, and review the stats.",
     "downloadQR": "Download QR",

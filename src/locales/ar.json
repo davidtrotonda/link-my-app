@@ -63,7 +63,9 @@
     "editable": "قابل للتخصيص",
     "customUrlPlaceholder": "/my-app",
     "fallbackPlaceholder": "https://yourwebsite.com/download-app",
-    "urlRequiredError": "أكمل عناوين App Store وGoogle Play والموقع الإلكتروني البديل.",
+    "urlRequiredError": "أضف رابطًا واحدًا على الأقل إلى App Store أو Google Play.",
+    "destinationHelp": "أضف رابط App Store أو Google Play أو كليهما. تفتح الأجهزة التي لا يتوفر لها رابط متجر مناسب الموقع البديل إن أضفته، وإلا تفتح App Store إن كان رابطه متاحًا، أو Google Play.",
+    "optionalFallbackUrlLabel": "موقع بديل (اختياري)",
     "urlInvalidError": "أدخل عنوان ويب صالحًا. يمكنك كتابته بدون https://.",
     "previewUrl": "link-my.app/my-app",
     "defaultSlug": "my-app",
@@ -345,11 +347,7 @@
     "createHelpIntro": "الرابط الذكي هو URL واحد يقرر تلقائيا إلى أين يرسل كل شخص حسب الجهاز الذي يستخدمه.",
     "createHelpSteps": [
       "اكتب اسم تطبيقك حتى تتعرف عليه داخل لوحة التحكم.",
-      "الصق رابط App Store: سيستخدم عندما يفتح شخص الرابط من iPhone أو iPad.",
-      "الصق رابط Google Play: سيستخدم عندما يفتح شخص الرابط من Android.",
-      "أضف رابطا بديلا للكمبيوتر أو الأجهزة اللوحية غير المكتشفة أو الأجهزة الأخرى.",
-      "اختر الاسم القصير للرابط وشاركه؛ سيتم إنشاء رمز QR تلقائيا.",
-      "عند مشاركة الرابط أو QR، يفتح Android متجر Google Play، ويفتح iPhone متجر App Store، وأي جهاز آخر يفتح الرابط البديل."
+      "اختر الاسم القصير للرابط وشاركه؛ سيتم إنشاء رمز QR تلقائيا."
     ],
     "createHelpOutro": "من هذه الشاشة يمكنك أيضا نسخ URL، وتنزيل QR، وإيقاف الرابط مؤقتا، ومراجعة الإحصاءات.",
     "downloadQR": "تنزيل QR",

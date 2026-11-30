@@ -63,7 +63,9 @@
     "editable": "수정 가능",
     "customUrlPlaceholder": "/my-app",
     "fallbackPlaceholder": "https://yourwebsite.com/download-app",
-    "urlRequiredError": "App Store, Google Play, 대체 웹사이트 주소를 모두 입력하세요.",
+    "urlRequiredError": "App Store 또는 Google Play 링크를 하나 이상 추가하세요.",
+    "destinationHelp": "App Store 또는 Google Play 링크를 하나만 추가하거나 둘 다 추가할 수 있습니다. 해당 스토어 링크가 없는 기기에서는 대체 웹사이트, App Store, Google Play 순으로 등록된 링크를 엽니다.",
+    "optionalFallbackUrlLabel": "대체 웹사이트 (선택 사항)",
     "urlInvalidError": "올바른 웹 주소를 입력하세요. https://는 생략해도 됩니다.",
     "previewUrl": "link-my.app/my-app",
     "defaultSlug": "my-app",
@@ -345,11 +347,7 @@
     "createHelpIntro": "스마트 링크는 방문자의 기기에 따라 어디로 보낼지 자동으로 결정하는 하나의 URL입니다.",
     "createHelpSteps": [
       "대시보드에서 구분할 수 있도록 앱 이름을 입력합니다.",
-      "App Store 링크를 붙여넣습니다. iPhone이나 iPad에서 열 때 사용됩니다.",
-      "Google Play 링크를 붙여넣습니다. Android에서 열 때 사용됩니다.",
-      "컴퓨터, 감지되지 않은 태블릿 또는 기타 기기를 위한 대체 링크를 추가합니다.",
-      "짧은 링크 이름을 정하고 공유하세요. QR 코드는 자동으로 생성됩니다.",
-      "링크나 QR을 공유하면 Android는 Google Play를 열고, iPhone은 App Store를 열며, 그 외 기기는 대체 링크를 엽니다."
+      "짧은 링크 이름을 정하고 공유하세요. QR 코드는 자동으로 생성됩니다."
     ],
     "createHelpOutro": "이 화면에서 URL 복사, QR 다운로드, 링크 일시중지, 통계 확인도 할 수 있습니다.",
     "downloadQR": "QR 다운로드",

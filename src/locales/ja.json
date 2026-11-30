@@ -65,7 +65,9 @@
     "editable": "カスタマイズ可",
     "customUrlPlaceholder": "/my-app",
     "fallbackPlaceholder": "https://example.jp/app",
-    "urlRequiredError": "App Store、Google Play、代替Webサイトのアドレスをすべて入力してください。",
+    "urlRequiredError": "App StoreまたはGoogle Playのリンクを少なくとも1つ入力してください。",
+    "destinationHelp": "App StoreとGoogle Playのどちらか一方、または両方のリンクを入力してください。対応するストアのリンクがない端末では、代替サイト、App Store、Google Playの順で、設定されたリンクを開きます。",
+    "optionalFallbackUrlLabel": "代替サイト（任意）",
     "urlInvalidError": "有効なWebアドレスを入力してください。https:// は省略できます。",
     "previewUrl": "link-my.app/my-app",
     "defaultSlug": "my-app",
@@ -419,11 +421,7 @@
     "createHelpIntro": "スマートリンクは、訪問者のデバイスに応じて自動で最適な遷移先を選ぶ1つのURLです。",
     "createHelpSteps": [
       "管理画面で見分けられるように、アプリ名を入力します。",
-      "App Storeのリンクを貼ります。iPhoneやiPadから開いた人に使われます。",
-      "Google Playのリンクを貼ります。Androidから開いた人に使われます。",
-      "パソコン、判定できないタブレット、その他の端末向けに代替リンクを追加します。",
-      "短いリンク名を選んで共有します。QRコードは自動で生成されます。",
-      "リンクまたはQRを共有すると、AndroidではGoogle Play、iPhoneではApp Store、その他の端末では代替リンクが開きます。"
+      "短いリンク名を選んで共有します。QRコードは自動で生成されます。"
     ],
     "createHelpOutro": "この画面からURLのコピー、QRのダウンロード、リンクの一時停止、統計の確認もできます。",
     "downloadQR": "QRをダウンロード",

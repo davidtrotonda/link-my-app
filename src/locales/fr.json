@@ -63,7 +63,9 @@
     "editable": "Personnalisable",
     "customUrlPlaceholder": "/nom-de-ton-app",
     "fallbackPlaceholder": "https://tonsite.com/telecharger-app",
-    "urlRequiredError": "Renseigne les adresses de l’App Store, de Google Play et du site web alternatif.",
+    "urlRequiredError": "Ajoute au moins un lien App Store ou Google Play.",
+    "destinationHelp": "Ajoute un lien App Store, Google Play ou les deux. Pour les appareils sans boutique configurée, le lien ouvre ton site si tu en ajoutes un, sinon l’App Store si son lien est renseigné, ou Google Play.",
+    "optionalFallbackUrlLabel": "Site web alternatif (facultatif)",
     "urlInvalidError": "Saisis une adresse web valide. Tu peux l’écrire sans https://.",
     "previewUrl": "link-my.app/telecharger-app",
     "defaultSlug": "mon-app",
@@ -434,11 +436,7 @@
     "createHelpIntro": "Un smartlink est une URL unique qui décide automatiquement où envoyer chaque personne selon l’appareil utilisé.",
     "createHelpSteps": [
       "Indique le nom de ton app pour la reconnaître dans le tableau de bord.",
-      "Colle le lien App Store : il sera utilisé quand quelqu’un ouvre le lien depuis un iPhone ou un iPad.",
-      "Colle le lien Google Play : il sera utilisé quand quelqu’un ouvre le lien depuis Android.",
-      "Ajoute un lien alternatif pour ordinateur, tablettes non détectées ou autres appareils.",
-      "Choisis le nom court du lien et partage-le ; le QR sera généré automatiquement.",
-      "Quand tu partages le lien ou le QR, Android ouvre Google Play, iPhone ouvre l’App Store et tout autre appareil ouvre le lien alternatif."
+      "Choisis le nom court du lien et partage-le ; le QR sera généré automatiquement."
     ],
     "createHelpOutro": "Depuis cette même page, tu peux aussi copier l’URL, télécharger le QR, mettre le lien en pause et consulter les statistiques.",
     "downloadQR": "Télécharger le QR",
