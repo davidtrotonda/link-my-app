@@ -118,9 +118,9 @@ export const blogSeoPosts = [
     category: "Alternativas",
     translations: {
       en: {
-        title: "Free OneLink.to Alternative for App Store & Google Play",
+        title: "The best onelink.to alternative, free and modern",
         description:
-          "Compare the free plans from Link My App and OneLink.to for App Store and Google Play. Check link limits, QR codes, custom slugs, and click analytics.",
+          "Compare the free plans of OneLink.to and Link My App and create a smart link for your app.",
       },
       fr: {
         title: "La meilleure alternative a onelink.to, gratuite et moderne",

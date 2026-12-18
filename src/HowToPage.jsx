@@ -1,7 +1,6 @@
 import React, { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import WebsiteButtonGenerator from "./components/WebsiteButtonGenerator.jsx";
 import {
   Instagram,
   MessageCircle,
@@ -18,7 +17,6 @@ import { FinalFooter as LandingFinalFooter, animationStyles } from "./LandingVis
 import { localizePath, normalizeLanguage } from "./lib/i18nRoutes.js";
 import { howTos, howToHubRoutes, howToPath, getHowToBySlug } from "./lib/howTos.js";
 import { getNicheById, nichePath } from "./lib/useCases.js";
-import { englishDownloadLinks } from "./lib/downloadResourceLinks.js";
 
 const brandName = "Link My App";
 const siteUrl = "https://link-my.app";
@@ -38,7 +36,6 @@ export default function HowToPage() {
   const howto = getHowToBySlug(howToSlug, language) || howTos[0];
   const content = howto[language] || howto.en;
   const Icon = iconByName[howto.icon] || Instagram;
-  const showButtonGenerator = howto.id === "download-button-website" && ["en", "es"].includes(language);
 
   const seoPath = `${howToHubRoutes.en}/${howto.en.slug}`;
   const canonical = `${siteUrl}${language === "en" ? seoPath : `/${language}${howToHubRoutes[language] || howToHubRoutes.en}/${content.slug}`}`;
@@ -143,17 +140,7 @@ export default function HowToPage() {
         <p className="mt-6 max-w-3xl text-base font-medium leading-8 text-black/60 md:text-lg">
           {content.intro}
         </p>
-        {content.creationLink && (
-          <Link
-            to={localizePath(content.creationLink.to, language)}
-            className="mt-4 inline-block font-bold underline underline-offset-4 hover:text-black/65"
-          >
-            {content.creationLink.label}
-          </Link>
-        )}
       </section>
-
-      {showButtonGenerator && <WebsiteButtonGenerator key={language} language={language} />}
 
       {/* PROBLEM */}
       {content.problem && (
@@ -209,7 +196,7 @@ export default function HowToPage() {
           </ol>
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <Link
-              to={language === "en" ? englishDownloadLinks.generator.href : localizePath("/login", language)}
+              to={localizePath("/login", language)}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-black tracking-[-0.01em] text-white shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5"
             >
               {t("howTo.ctaPrimary", "Crear mi smart link gratis")} <ArrowRight size={16} />

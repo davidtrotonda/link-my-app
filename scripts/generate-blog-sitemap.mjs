@@ -32,21 +32,21 @@ const availableBlogSlugsByLanguage = Object.fromEntries(
 
 // Update the affected canonical paths when significant page changes go live.
 const lastModifiedByPath = {
-  "/": "2026-11-23",
-  "/es": "2026-11-23",
-  "/de": "2026-11-23",
-  "/ja": "2026-11-23",
-  "/qr-code-for-apps": "2026-11-23",
-  "/es/codigo-qr-app": "2026-11-23",
-  "/how-to": "2026-11-23",
-  "/how-to/share-your-app-on-instagram": "2026-11-23",
-  "/how-to/app-download-link-whatsapp": "2026-11-23",
-  "/how-to/redirect-users-app-store-google-play": "2026-11-23",
-  "/how-to/app-download-button-website": "2026-11-23",
-  "/how-to/use-qr-physical-campaigns": "2026-11-23",
-  "/es/como/boton-descarga-app-web": "2026-11-23",
-  "/blog/alternativa-gratis-onelink-to": "2026-11-23",
-  "/es/blog/codigo-qr-app-descarga": "2026-11-23",
+  "/": "2026-12-19",
+  "/es": "2026-12-19",
+  "/de": "2026-12-19",
+  "/ja": "2026-12-19",
+  "/qr-code-for-apps": "2026-12-19",
+  "/es/codigo-qr-app": "2026-12-19",
+  "/how-to": "2026-12-19",
+  "/how-to/share-your-app-on-instagram": "2026-12-19",
+  "/how-to/app-download-link-whatsapp": "2026-12-19",
+  "/how-to/redirect-users-app-store-google-play": "2026-12-19",
+  "/how-to/app-download-button-website": "2026-12-19",
+  "/how-to/use-qr-physical-campaigns": "2026-12-19",
+  "/es/como/boton-descarga-app-web": "2026-12-19",
+  "/blog/alternativa-gratis-onelink-to": "2026-12-19",
+  "/es/blog/codigo-qr-app-descarga": "2026-12-19",
 };
 
 function languagePrefix(language) {
