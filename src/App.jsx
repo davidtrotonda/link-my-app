@@ -131,7 +131,6 @@ import {
   supportedLanguages,
   switchLanguagePath,
 } from "./lib/i18nRoutes.js";
-import { englishDownloadLinks } from "./lib/downloadResourceLinks.js";
 import { visibleUseCaseTeasers as useCaseNiches, teaserNichePath as nichePath } from "./lib/useCaseTeasers.js";
 import { getOpenSourceContent, openSourceLinks } from "./lib/openSourceContent.js";
 import {
@@ -1837,7 +1836,6 @@ function LandingPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const language = normalizeLanguage(i18n.language);
-  const hasNewFormCopy = ["en", "es", "ja", "de"].includes(language);
   const [openFaq, setOpenFaq] = useState(-1);
   const faqSchema = useMemo(
     () => ({
@@ -1964,17 +1962,10 @@ function LandingPage() {
                 </div>
               </div>
 
-              {hasNewFormCopy && (
-                <div className="mb-5 space-y-2 text-sm leading-6 text-black/65">
-                  <p>{t("landing.formRouting")}</p>
-                  {!user && <p>{t("landing.formSignInNote")}</p>}
-                </div>
-              )}
-
               <LinkCreateForm
                 onCreated={() => navigate(localizePath("/dashboard", i18n.language))}
                 buttonLabel={user ? t("landing.formButton") : t("landing.formLoginButton")}
-                analyticsPage={hasNewFormCopy ? localizePath("/", language) : undefined}
+                analyticsPage={localizePath("/", language)}
               />
             </div>
           </div>
@@ -1999,10 +1990,6 @@ function SeoContentSection() {
       icon: Smartphone,
       title: "Un link de descarga para iPhone, Android y ordenador",
       text: "Evita poner dos botones o explicar al usuario qué tienda debe abrir. Con un enlace inteligente, cada clic llega al destino adecuado: App Store, Google Play o una página alternativa.",
-      ...(language === "en" && {
-        to: englishDownloadLinks.websiteButton.href,
-        cta: englishDownloadLinks.websiteButton.label,
-      }),
     },
     {
       icon: QrCode,

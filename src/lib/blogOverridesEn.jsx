@@ -1,16 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { localizePath } from "./i18nRoutes.js";
-import { getBlogSeoMeta } from "./blogSeoMeta.js";
-import { englishDownloadLinks } from "./downloadResourceLinks.js";
 
 const authorData = {
   name: "David Trotonda",
   role: "CEO de SkeilApps",
   img: "https://skeilapps.com/wp-content/uploads/2025/12/IMG_20251213_151012-4.webp"
 };
-
-const oneLinkComparison = getBlogSeoMeta("alternativa-gratis-onelink-to", "en");
 
 export const englishBlogOverrides = {
   "error-perder-ventas-instagram": {
@@ -70,13 +66,13 @@ export const englishBlogOverrides = {
     )
   },
   "alternativa-gratis-onelink-to": {
-    title: oneLinkComparison.title,
-    excerpt: oneLinkComparison.description,
+    title: "The best onelink.to alternative, free and modern",
+    excerpt: "Compare the free plans of OneLink.to and Link My App and create a smart link for your app.",
     category: "ALTERNATIVES",
     content: (
       <div className="text-[#111827] text-[15px] sm:text-[16px] leading-[1.7] space-y-6">
         <p>
-          Link My App is a free OneLink.to alternative for sharing an app download link. Both tools can open the App Store on iPhone, Google Play on Android, and a website you choose on a computer. Each free plan includes QR codes and click data by device.
+          If you are looking to create a smart link that sends iPhone users to the App Store and Android users to Google Play, chances are you ended up using the "onelink.to" service.
         </p>
 
         <h2 className="text-[22px] font-bold mt-12 mb-4 tracking-tight scroll-mt-32">What each free plan includes</h2>
@@ -87,31 +83,19 @@ export const englishBlogOverrides = {
           <strong>OneLink.to Free</strong> includes three active links, QR styling, device statistics, and 90 days of daily statistics. After the first three months, the first 1,000 clicks or scans each month redirect without a OneLink.to page in between. Visitors above that threshold see a forwarding page and can still reach the destination. See the <a href="https://www.onelink.to/what-happens-after-1000-clicks-free-plan" className="underline underline-offset-2">OneLink.to explanation of the threshold</a>.
         </p>
 
-        <h2 className="text-[22px] font-bold mt-12 mb-4 tracking-tight scroll-mt-32">When an upgraded OneLink.to plan makes sense</h2>
-        <ul className="list-disc space-y-2 pl-6">
-          <li>Professional has 10 links and adds custom slugs, separate Windows and Mac destinations, and more detailed click reports.</li>
-          <li>Team has 200 links and adds UTM campaign reporting, parameter forwarding, and deferred deep linking on Android.</li>
-          <li>Team Plus has 500 links and adds one custom domain, Open in App, and the statistics API.</li>
-          <li>Enterprise has unlimited links and includes three custom domains.</li>
-          <li>The Non-Profit plan offers custom slugs and two years of daily statistics for eligible organizations.</li>
-        </ul>
+        <h2 className="text-[22px] font-bold mt-12 mb-4 tracking-tight scroll-mt-32">Link My App: The agile, free and ad-free alternative</h2>
         <p>
-          Check the <a href="https://www.onelink.to/pricing" className="underline underline-offset-2">official OneLink.to plan comparison</a> for current prices and limits. If you need to open a particular screen in an installed app, <a href="https://www.onelink.to/features/open-in-app" className="underline underline-offset-2">Open in App</a> requires a custom domain and a change to the app. Plan details were checked on November 23, 2026.
-        </p>
-
-        <h2 className="text-[22px] font-bold mt-12 mb-4 tracking-tight scroll-mt-32">Test the same download setup in both tools</h2>
-        <p>
-          Use the same App Store and Google Play listings and the same desktop fallback in each tool. For OneLink.to, follow its <a href="https://www.onelink.to/guides/create-your-first-onelink" className="underline underline-offset-2">first-link guide</a>. In Link My App, enter your URLs in the form and sign in to create the smart link.
+          To create <strong>a smart link that directs iPhones to the App Store and Androids to Google Play</strong>, paste your store URLs and choose a website for desktop visitors. You don't need to install an SDK or modify your app.
         </p>
         <p>
-          Open the saved link and scan its QR code on iPhone and Android. Try the link on a computer to check the fallback. Look for those visits in the click reports and check completed downloads in your app store reporting.
+          Open the saved link on each device to check where it takes you. You can compare the current limits in the <a href="https://www.onelink.to/pricing" className="underline underline-offset-2">official OneLink.to plan comparison</a>.
         </p>
 
         <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8 mt-10 text-center">
-          <h2 className="text-[20px] font-bold mb-3 text-black">Create one link for both stores</h2>
-          <p className="text-gray-600 mb-6">Add your store URLs and choose where desktop visitors should go. Test your link on each device before sharing it.</p>
-          <Link to={englishDownloadLinks.generator.href} className="inline-block font-bold px-8 py-3.5 rounded-full transition-transform shadow-lg transform hover:-translate-y-1 bg-black text-white hover:bg-gray-900">
-            {englishDownloadLinks.generator.label}
+          <h3 className="text-[20px] font-bold mb-3 text-black">Apply this today</h3>
+          <p className="text-gray-600 mb-6">Create a single smart link that detects your user's phone and sends them directly to their store, without touching a line of code.</p>
+          <Link to={localizePath("/", "en")} className="inline-block font-bold px-8 py-3.5 rounded-full transition-transform shadow-lg transform hover:-translate-y-1 bg-black text-white hover:bg-gray-900">
+            Create your link for free
           </Link>
         </div>
       </div>

@@ -15,7 +15,6 @@ import {
 } from "../src/lib/i18nRoutes.js";
 import { niches, nichePath, useCaseHubRoutes } from "../src/lib/useCases.js";
 import { howTos, howToHubRoutes, howToPath } from "../src/lib/howTos.js";
-import { englishDownloadLinks } from "../src/lib/downloadResourceLinks.js";
 import { getDateForSlugISO } from "../src/lib/blogDates.js";
 import {
   legalPagesAr,
@@ -32,7 +31,6 @@ import {
 } from "../src/lib/legalPages.js";
 import { blogSeoPosts, getBlogSeoMeta } from "../src/lib/blogSeoMeta.js";
 import { getOpenSourceContent } from "../src/lib/openSourceContent.js";
-import qrDemo from "../src/lib/qrDemo.json" with { type: "json" };
 const { loadStaticSeoData } = await import("./load-blog-static-data.mjs");
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -327,35 +325,6 @@ function collectReadableText(value, output = []) {
   return output;
 }
 
-function englishResourceLinks(entry) {
-  const { generator, qr, websiteButton } = englishDownloadLinks;
-  if (entry.id === "home") return [generator, qr, websiteButton];
-  if (entry.id === "how-to") {
-    return [generator, qr, ...howTos.map((guide) => ({
-      href: localizePath(howToPath(guide.id, "en"), "en"),
-      label: guide.en.label,
-    }))];
-  }
-  if (entry.id.startsWith("how-to-")) {
-    return entry.id === "how-to-redirect-by-device"
-      ? [generator, qr, websiteButton]
-      : [generator, qr];
-  }
-  if (entry.slug === "alternativa-gratis-onelink-to") return [generator];
-  return [];
-}
-
-function staticQrDemo(language) {
-  const { qr } = readLocale(language);
-  const createPath = localizePath("/#crear", language);
-  return `<section aria-labelledby="static-qr-demo-title">
-        <h2 id="static-qr-demo-title">${escapeHtml(qr.demoTitle)}</h2>
-        <img src="${qrDemo.imagePath}" width="320" height="320" style="max-width:100%;height:auto" alt="${escapeHtml(qr.demoImageAlt)}" />
-        <p>${escapeHtml(qr.demoIos)} · ${escapeHtml(qr.demoAndroid)} · ${escapeHtml(qr.demoDesktop)}</p>
-        <p><a href="${qrDemo.path}">${escapeHtml(qr.demoOpen)}</a> · <a href="${createPath}">${escapeHtml(qr.ctaPrimary)}</a></p>
-      </section>`;
-}
-
 function isFastHome(entry, language) {
   return entry.id === "home" && (language === "en" || language === "es");
 }
@@ -373,50 +342,7 @@ function fastHomeHead(html) {
     .replace("</head>", `    ${localePreloads}\n  </head>`);
 }
 
-function fastHomeContent(language, title, paragraphs, navigation) {
-  const { landing } = readLocale(language);
-  return `<style>
-      #app-loading-shell{padding:2rem;text-align:center;font:600 1rem system-ui;color:#111827}
-      #seo-static-content{display:none}
-      html[data-home-startup] #app-loading-shell{display:none}
-      html[data-home-startup] #seo-static-content{display:block}
-      .initial-home{margin:0 auto;max-width:1440px;min-height:100vh;padding:1.5rem clamp(1.25rem,4vw,3rem);font-family:system-ui,sans-serif;color:#050505}
-      .initial-home-brand{font-weight:800;font-size:1.15rem}
-      .initial-home-grid{display:grid;gap:2rem;margin-top:clamp(3rem,8vw,9rem);align-items:start}
-      .initial-home h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:900;letter-spacing:-.05em;line-height:.98;margin:0}
-      .initial-home p{max-width:42rem;line-height:1.65;color:#374151}
-      .initial-home-card{padding:clamp(1.25rem,4vw,2rem);border:1px solid #e5e7eb;border-radius:1.75rem}
-      .initial-home h2{margin:0;font-size:1.5rem;font-weight:800}
-      .initial-home-cta{display:inline-block;margin-top:1rem;padding:.7rem 1.1rem;border-radius:.8rem;background:#050505;color:#fff;font-weight:700}
-      .initial-home nav{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0}
-      .initial-home nav a{text-decoration:underline;text-underline-offset:.2em}
-      .initial-home-details{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-      @media(min-width:900px){.initial-home-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-    </style>
-    <script>if (location.pathname === "/" || /^\\/es\\/?$/.test(location.pathname)) document.documentElement.setAttribute("data-home-startup", "");</script>
-    <noscript><style>#app-loading-shell{display:none}#seo-static-content{display:block}.initial-home-details{position:static;width:auto;height:auto;overflow:visible;clip-path:none}</style></noscript>
-    <div id="app-loading-shell" role="status">Link My App</div>
-    <main id="seo-static-content" class="initial-home">
-      <a class="initial-home-brand" href="${localizePath("/", language)}">Link My App</a>
-      <div class="initial-home-grid">
-        <div>
-          <h1>${escapeHtml(title)}</h1>
-          <p>${escapeHtml(paragraphs[0])}</p>
-          <a class="initial-home-cta" href="#crear">${escapeHtml(landing.formButton)}</a>
-        </div>
-        <section id="crear" class="initial-home-card" aria-labelledby="initial-home-form">
-          <h2 id="initial-home-form">${escapeHtml(landing.formTitle)}</h2>
-          <p>${escapeHtml(landing.formRouting)}</p>
-          <p>${escapeHtml(landing.formSignInNote)}</p>
-        </section>
-      </div>
-      ${navigation}
-      <div class="initial-home-details">${paragraphs.slice(1).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("\n")}</div>
-    </main>`;
-}
-
 function staticContentBlock({ entry, language, title, description, robots }) {
-  const introductionLink = entry.getIntroductionLink?.(language);
   const collected = collectReadableText(entry.getContent?.(language));
   const paragraphs = [...new Set([description, ...collected])];
   let characterCount = 0;
@@ -429,18 +355,6 @@ function staticContentBlock({ entry, language, title, description, robots }) {
   const useCasesPath = localizePath("/use-cases", language);
   const howToPathname = localizePath("/how-to", language);
   const blogPath = localizePath("/blog", language);
-  const resourceLinks = language === "en"
-    ? englishResourceLinks(entry).map(({ href, label }) =>
-        `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`,
-      ).join("")
-    : "";
-  const navigation = robots?.startsWith("noindex") ? "" : `<nav aria-label="Public pages" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:32px"><a href="${homePath}">Link My App</a><a href="${useCasesPath}">Use cases</a><a href="${howToPathname}">Guides</a><a href="${blogPath}">Blog</a>${resourceLinks}</nav>`;
-  if (isFastHome(entry, language)) {
-    return fastHomeContent(language, title, selectedParagraphs, navigation);
-  }
-  const demo = entry.id === "qr-codes" && (language === "en" || language === "es")
-    ? staticQrDemo(language)
-    : "";
 
   return `<style id="app-loading-shell-styles">
       #app-loading-shell{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;min-height:100vh;background-color:#fff;background-image:linear-gradient(rgba(17,24,39,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(17,24,39,.035) 1px,transparent 1px);background-size:44px 44px;font-family:Arial,sans-serif;color:#050505}
@@ -463,10 +377,8 @@ function staticContentBlock({ entry, language, title, description, robots }) {
     <noscript><style>#app-loading-shell{display:none!important}#seo-static-content{position:static!important;width:auto!important;height:auto!important;padding:96px 24px 64px!important;margin:0 auto!important;overflow:visible!important;clip:auto!important;white-space:normal!important}</style></noscript>
     <main id="seo-static-content" style="max-width:1120px;margin:0 auto;padding:96px 24px 64px;font-family:Arial,sans-serif;line-height:1.65;color:#111827">
       <h1 style="max-width:900px;font-size:clamp(2rem,5vw,4rem);line-height:1.05">${escapeHtml(title)}</h1>
-      ${introductionLink ? `<p><a href="${escapeHtml(localizePath(introductionLink.to, language))}">${escapeHtml(introductionLink.label)}</a></p>` : ""}
       ${selectedParagraphs.map((paragraph) => `<p style="max-width:850px">${escapeHtml(paragraph)}</p>`).join("\n      ")}
-      ${demo}
-      ${navigation}
+      ${robots?.startsWith("noindex") ? "" : `<nav aria-label="Public pages" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:32px"><a href="${homePath}">Link My App</a><a href="${useCasesPath}">Use cases</a><a href="${howToPathname}">Guides</a><a href="${blogPath}">Blog</a></nav>`}
     </main>`;
 }
 
@@ -765,7 +677,6 @@ const blogEntries = blogSeoPosts.map((post) => ({
     };
   },
   getContent: (language) => blogStaticByLanguage[language]?.get(post.slug)?.content || "",
-  getIntroductionLink: (language) => blogStaticByLanguage[language]?.get(post.slug)?.introductionLink,
 }));
 
 const entries = [...staticEntries, ...legalEntries, ...useCaseEntries, ...howToEntries, ...blogEntries];
