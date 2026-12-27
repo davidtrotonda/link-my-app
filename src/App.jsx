@@ -1,3 +1,4 @@
+import { createLoginFlow } from "./lib/loginFlow.js";
 import {
   default as React,
   createContext,
@@ -966,6 +967,7 @@ async function consumePreparedAccount(user) {
   try {
     const token = await user.getIdToken();
     const response = await fetch(consumePreparedAccountUrl, {
+      signal: AbortSignal.timeout?.(12000),
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -1015,7 +1017,6 @@ async function ensureUserProfile(user) {
       [`users/${user.uid}`]: { ...existingProfile, ...nextProfile },
       [`publicProfiles/${user.uid}`]: publicProfileData({ ...existingProfile, ...nextProfile }),
     });
-    await consumePreparedAccount(user);
     return;
   }
 
@@ -1031,7 +1032,6 @@ async function ensureUserProfile(user) {
     [`users/${user.uid}`]: newProfile,
     [`publicProfiles/${user.uid}`]: publicProfileData(newProfile),
   });
-  await consumePreparedAccount(user);
 }
 
 // Available channels for the "create one link per source" pro feature.
@@ -1210,6 +1210,13 @@ async function createSmartLinkForAccount(form, owner, adminUser) {
   return slug;
 }
 
+const loginFlow = createLoginFlow({
+  saveProfile: ensureUserProfile,
+  importPreparedAccount: consumePreparedAccount,
+  saveDraft: createPendingSmartLink,
+  onError: (error) => console.warn("Profile sync failed", error.code),
+});
+
 function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [dbProfile, setDbProfile] = useState(null);
@@ -1224,9 +1231,7 @@ function AuthProvider({ children }) {
     return onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setLoading(false);
-      if (currentUser) {
-        ensureUserProfile(currentUser).catch(console.error);
-      }
+      loginFlow.observe(currentUser);
     });
   }, []);
 
@@ -2919,14 +2924,15 @@ function LoginPage() {
   }
 
   async function handleProvider(providerType) {
-    if (!firebaseReady || !auth) return;
+    if (loadingProvider || !firebaseReady || !auth) return;
 
     setError("");
     setLoadingProvider(providerType);
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      await ensureUserProfile(result.user);
-      await createPendingSmartLink(result.user);
+      const completed = await loginFlow.signIn(async () =>
+        (await signInWithPopup(auth, googleProvider)).user
+      );
+      if (!completed) return;
       navigate(
         localizePath(
           window.location.search.includes("upgrade=pro")
@@ -2944,7 +2950,7 @@ function LoginPage() {
 
   async function handleEmailSubmit(event) {
     event.preventDefault();
-    if (!firebaseReady || !auth) return;
+    if (loadingProvider || !firebaseReady || !auth) return;
 
     setError("");
     setMessage("");
@@ -2974,20 +2980,18 @@ function LoginPage() {
     setEmail(normalizedEmail);
     setLoadingProvider("email");
     try {
-      let authenticatedUser = null;
-      if (mode === "register") {
-        const result = await createUserWithEmailAndPassword(auth, normalizedEmail, password);
-        if (name.trim()) {
-          await updateProfile(result.user, { displayName: name.trim() });
+      const completed = await loginFlow.signIn(async () => {
+        if (mode !== "register") {
+          return (await signInWithEmailAndPassword(auth, normalizedEmail, password)).user;
         }
-        authenticatedUser = auth.currentUser || result.user;
-        await ensureUserProfile(authenticatedUser);
-      } else {
-        const result = await signInWithEmailAndPassword(auth, normalizedEmail, password);
-        authenticatedUser = result.user;
-        await ensureUserProfile(authenticatedUser);
-      }
-      await createPendingSmartLink(authenticatedUser);
+        const result = await createUserWithEmailAndPassword(auth, normalizedEmail, password);
+        await updateProfile(result.user, { displayName: name.trim() }).catch((error) => {
+          // Firebase has already created the account. Keep the pending link.
+          console.warn("Display name update failed", error.code);
+        });
+        return result.user;
+      });
+      if (!completed) return;
       navigate(
         localizePath(
           window.location.search.includes("upgrade=pro")
@@ -3104,7 +3108,7 @@ function LoginPage() {
                   iconType="google"
                   onClick={() => handleProvider("google")}
                   loading={loadingProvider === "google"}
-                  disabled={!firebaseReady}
+                  disabled={!firebaseReady || Boolean(loadingProvider)}
                 />
               </div>
 
@@ -3167,7 +3171,7 @@ function LoginPage() {
                 <FirebaseSetupNotice compact />
 
                 <button
-                  disabled={!firebaseReady || loadingProvider === "email"}
+                  disabled={!firebaseReady || Boolean(loadingProvider)}
                   className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-black px-5 text-sm font-black text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {loadingProvider === "email" ? (
@@ -3183,6 +3187,7 @@ function LoginPage() {
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm font-bold">
                 <button
                   type="button"
+                  disabled={Boolean(loadingProvider)}
                   onClick={() => {
                     setMode(mode === "login" ? "register" : "login");
                     setError("");
@@ -3197,7 +3202,7 @@ function LoginPage() {
                 <button
                   type="button"
                   onClick={handleResetPassword}
-                  disabled={loadingProvider === "reset"}
+                  disabled={Boolean(loadingProvider)}
                   className="text-black/60 transition hover:text-black"
                 >
                   {loadingProvider === "reset"
