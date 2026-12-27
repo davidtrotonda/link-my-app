@@ -30,6 +30,11 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+// The Worker can also serve the home document for private SPA routes.
+if (!document.documentElement.hasAttribute("data-home")) {
+  document.getElementById("home-initial")?.remove();
+}
+
 startAnalytics();
 
 createRoot(document.getElementById("root")).render(

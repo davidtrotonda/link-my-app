@@ -54,6 +54,15 @@ const rows = htmlFiles(distDir).map((file) => {
 
 const indexable = rows.filter((row) => !row.robots.includes("noindex"));
 const errors = [];
+for (const file of ["index.html", "es.html"]) {
+  const page = readFileSync(join(distDir, file), "utf8");
+  const fields = ["app_name", "ios_url", "android_url", "fallback_url", "custom_slug"];
+  if (!page.includes('id="home-initial"') || (page.match(/<h1\b/g) || []).length !== 1 ||
+      fields.some(name => !page.includes(`name="${name}"`)) ||
+      !/<button disabled=""[^>]*>[^<]+/.test(page) || page.includes('id="app-loading-shell"')) {
+    errors.push(`${file} debe mostrar la portada y los campos antes de iniciar React`);
+  }
+}
 const missingMetadata = indexable.filter((row) => !row.title || !row.description || !row.canonical);
 const thinPages = indexable.filter((row) => row.visibleCharacters < 300);
 const duplicateTitles = duplicateGroups(indexable, "title");

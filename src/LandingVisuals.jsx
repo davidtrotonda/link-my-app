@@ -1013,7 +1013,7 @@ export const SimulationStep1 = () => {
       
       <div className="px-4 pt-3 flex items-center justify-between">
         <div className="w-12 h-12 shrink-0 rounded-full bg-black p-[2px] border-2 border-red-500">
-          <img src="/partner-logos/skeilapps-logo.png" alt="SkeilApps" className="w-full h-full object-cover rounded-full" />
+          <img src="/partner-logos/skeilapps-logo.png" loading="lazy" decoding="async" fetchPriority="low" alt="SkeilApps" className="w-full h-full object-cover rounded-full" />
         </div>
         <div className="flex gap-3 text-center">
           <div className="flex flex-col items-center"><span className="text-[11px] font-black leading-none text-slate-800">142</span><span className="text-[6px] font-semibold text-slate-500 mt-0.5">{t("blogCovers.posts", "Posts")}</span></div>
