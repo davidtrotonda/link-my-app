@@ -14,6 +14,8 @@ export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    // Do not move an early typist away from the restored homepage field.
+    if (document.activeElement?.matches("#crear input")) return;
     if (hash) {
       const id = hash.replace(/^#/, "");
       // The target section might not exist yet during the first render of

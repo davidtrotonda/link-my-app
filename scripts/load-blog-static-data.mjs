@@ -6,7 +6,7 @@ import { supportedLanguages } from "../src/lib/i18nRoutes.js";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, "..");
 
-export async function loadStaticSeoData() {
+export async function loadStaticSeoData(homeLocales = {}) {
   globalThis.window ||= {
     location: {
       href: "https://link-my.app/",
@@ -51,7 +51,15 @@ export async function loadStaticSeoData() {
         blogModule.getLocalizedBlogStaticData(language),
       ]),
     );
+    const home = {};
+    if (Object.keys(homeLocales).length) {
+      const { renderHome } = await server.ssrLoadModule("/scripts/render-home.jsx");
+      for (const [language, locale] of Object.entries(homeLocales)) {
+        home[language] = await renderHome(language, locale);
+      }
+    }
     return {
+      home,
       blog,
       tourixy: tourixyModule.contentByLanguage,
     };

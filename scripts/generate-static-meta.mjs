@@ -39,7 +39,10 @@ const distDir = join(repoRoot, "dist");
 const localeDir = join(repoRoot, "src", "locales");
 const baseHtml = readFileSync(join(distDir, "index.html"), "utf8");
 const buildManifest = JSON.parse(readFileSync(join(distDir, ".vite", "manifest.json"), "utf8"));
-const { blog: blogStaticData, tourixy: tourixyStaticData } = await loadStaticSeoData();
+const { blog: blogStaticData, tourixy: tourixyStaticData, home } = await loadStaticSeoData({
+  en: readLocale("en"),
+  es: readLocale("es"),
+});
 const blogStaticByLanguage = Object.fromEntries(
   Object.entries(blogStaticData).map(([language, posts]) => [
     language,
@@ -356,6 +359,30 @@ function staticContentBlock({ entry, language, title, description, robots }) {
   const howToPathname = localizePath("/how-to", language);
   const blogPath = localizePath("/blog", language);
 
+  if (isFastHome(entry, language)) {
+    // The Worker also uses index.html as an app shell on non-home routes.
+    const retry = language === "es" ? "La conexión tarda. Volver a cargar" : "Slow connection. Reload";
+    return `<style>
+      html:not([data-home]) #home-initial {display:none}
+      #home-retry {position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:10000;padding:.8rem 1.25rem;border-radius:1.5rem;background:#111;color:white;font:600 14px system-ui}
+    </style>
+    <script>
+      if (["/", "/es", "/es/"].includes(location.pathname)) {
+        document.documentElement.dataset.home = "";
+        setTimeout(function () {
+          var retry = document.getElementById("home-retry");
+          if (retry) retry.hidden = false;
+        }, 8000);
+      }
+    </script>
+    <noscript><style>html:not([data-home]) #home-initial{display:block}</style></noscript>
+    <div id="home-initial">
+      ${home[language]}
+      <a id="home-retry" hidden href="${homePath}">${retry}</a>
+      <nav class="flex flex-wrap justify-center gap-4 p-5"><a href="${homePath}">Link My App</a><a href="${useCasesPath}">${language === "es" ? "Casos de uso" : "Use cases"}</a><a href="${howToPathname}">${language === "es" ? "Guías" : "Guides"}</a><a href="${blogPath}">Blog</a></nav>
+    </div>`;
+  }
+
   return `<style id="app-loading-shell-styles">
       #app-loading-shell{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;min-height:100vh;background-color:#fff;background-image:linear-gradient(rgba(17,24,39,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(17,24,39,.035) 1px,transparent 1px);background-size:44px 44px;font-family:Arial,sans-serif;color:#050505}
       #app-loading-shell .app-loading-card{display:flex;min-width:220px;flex-direction:column;align-items:center;gap:13px;padding:28px 34px;border:1px solid rgba(0,0,0,.08);border-radius:28px;background:rgba(255,255,255,.94);box-shadow:0 24px 70px rgba(15,23,42,.1)}
@@ -502,7 +529,9 @@ function htmlFor(entry, language) {
     )
     .replace(
       '<div id="root"></div>',
-      `<div id="root">${staticContentBlock({ entry, language, title, description, robots })}</div>`,
+      isFastHome(entry, language)
+        ? `${staticContentBlock({ entry, language, title, description, robots })}<div id="root"></div>`
+        : `<div id="root">${staticContentBlock({ entry, language, title, description, robots })}</div>`,
     );
 }
 

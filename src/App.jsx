@@ -1501,6 +1501,40 @@ function LinkCreateForm({
   const [selectedChannel, setSelectedChannel] = useState(null);
   const submitButtonRef = React.useRef(null);
   const formStarted = useRef(false);
+
+  // The static homepage remains editable until the interactive form mounts.
+  // Transfer only this document's inputs, never a previous visitor's draft.
+  React.useLayoutEffect(() => {
+    if (!analyticsPage) return;
+    const initial = document.getElementById("home-initial");
+    const formElement = submitButtonRef.current?.form;
+    if (!initial || !formElement) return;
+    const input = initial.querySelector("form");
+    const active = input?.contains(document.activeElement) ? document.activeElement : null;
+    if (input) {
+      const fields = new FormData(input);
+      const values = {
+        title: fields.get("app_name") || "",
+        iosUrl: fields.get("ios_url") || "",
+        androidUrl: fields.get("android_url") || "",
+        fallbackUrl: fields.get("fallback_url") || "",
+        customUrl: fields.get("custom_slug") || "",
+      };
+      if (hasLinkDraftData(values)) {
+        setForm(values);
+        trackFormStart();
+      }
+    }
+    const next = active?.name && formElement.elements.namedItem(active.name);
+    const selection = next && [active.selectionStart, active.selectionEnd];
+    initial.remove();
+    if (next) {
+      next.focus({ preventScroll: true });
+      requestAnimationFrame(() => {
+        if (document.activeElement === next) next.setSelectionRange(...selection);
+      });
+    }
+  }, []);
   const submitting = useRef(false);
 
   const baseSlug =
@@ -1609,7 +1643,7 @@ function LinkCreateForm({
       toolname="create_smart_link"
       tooldescription="Creates a Link My App smart link with one or both store URLs and an optional fallback website."
     >
-      <FirebaseSetupNotice compact />
+      {!import.meta.env.SSR && <FirebaseSetupNotice compact />}
 
       {draftReady && (
         <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-bold leading-6 text-emerald-800">
@@ -1728,7 +1762,7 @@ function LinkCreateForm({
 
       <button
         ref={submitButtonRef}
-        disabled={saving || !firebaseReady}
+        disabled={saving || !firebaseReady || import.meta.env.SSR}
         className="group mt-2 flex h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-black px-5 text-sm font-extrabold text-white shadow-[0_16px_35px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(0,0,0,0.24)] disabled:cursor-not-allowed disabled:opacity-45"
       >
         {saving ? <Loader2 className="animate-spin" size={18} /> : buttonLabel}
@@ -1836,7 +1870,7 @@ function InputField({
   );
 }
 
-function LandingPage() {
+export function LandingPage({ initial = false }) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -1914,12 +1948,14 @@ function LandingPage() {
     >
 
 
-    <SEO {...{
-    title: t("landing.seoTitle"),
-    description: t("landing.seoDesc"),
-    path: "/",
-    schema: faqSchema,
-  }} />
+      {!initial && (
+        <SEO
+          title={t("landing.seoTitle")}
+          description={t("landing.seoDesc")}
+          path="/"
+          schema={faqSchema}
+        />
+      )}
       <LandingNavbar />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:44px_44px] opacity-60" />
 
@@ -1977,11 +2013,15 @@ function LandingPage() {
         </div>
       </section>
 
-      <LandingSimulationsSection />
-      <SeoContentSection />
-      <LandingPricingSection />
-      <LandingFAQSection openFaq={openFaq} setOpenFaq={setOpenFaq} />
-      <LandingFinalFooter />
+      {!initial && (
+        <>
+          <LandingSimulationsSection />
+          <SeoContentSection />
+          <LandingPricingSection />
+          <LandingFAQSection openFaq={openFaq} setOpenFaq={setOpenFaq} />
+          <LandingFinalFooter />
+        </>
+      )}
     </main>
   );
 }
@@ -2152,7 +2192,7 @@ function SeoContentSection() {
         <div className="mt-6 flex justify-center">
           <div className="inline-flex items-center rounded-full border border-sky-100 bg-white p-1.5 pr-2 shadow-[0_14px_38px_rgba(14,116,144,0.10)]">
             <img
-              src="/tourixy-logo-2026-tight.png"
+              src="/tourixy-favicon.png" loading="lazy" decoding="async"
               alt=""
               className="h-10 w-10 rounded-full object-cover shadow-sm"
             />
